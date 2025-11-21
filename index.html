@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Círculo con Rectángulo Inscrito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="number"] {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .results {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .result-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .result-unit {
+            font-size: 14px;
+            color: #999;
+            margin-left: 5px;
+        }
+
+        .canvas-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .info-box {
+            background: #e8f0fe;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📐 Círculo con Rectángulo Inscrito</h1>
+        
+        <div class="content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="radius">Radio del Círculo (R)</label>
+                    <input type="number" id="radius" min="1" max="200" value="100" step="1">
+                </div>
+
+                <div class="results">
+                    <h3 style="color: #333; margin-top: 20px;">Propiedades del Rectángulo Inscrito</h3>
+                    
+                    <div class="result-item">
+                        <div class="result-label">Ancho (base)</div>
+                        <div class="result-value">
+                            <span id="width">141.42</span><span class="result-unit">unidades</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Alto (altura)</div>
+                        <div class="result-value">
+                            <span id="height">141.42</span><span class="result-unit">unidades</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Área del Rectángulo</div>
+                        <div class="result-value">
+                            <span id="area">20000</span><span class="result-unit">unidades²</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Perímetro del Rectángulo</div>
+                        <div class="result-value">
+                            <span id="perimeter">565.68</span><span class="result-unit">unidades</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Área del Círculo</div>
+                        <div class="result-value">
+                            <span id="circleArea">31415.93</span><span class="result-unit">unidades²</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>ℹ️ Nota:</strong> El rectángulo inscrito que maximiza el área es un cuadrado con diagonal igual al diámetro del círculo (2R).
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <canvas id="canvas" width="400" height="400"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const radiusInput = document.getElementById('radius');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Elementos para actualizar valores
+        const widthSpan = document.getElementById('width');
+        const heightSpan = document.getElementById('height');
+        const areaSpan = document.getElementById('area');
+        const perimeterSpan = document.getElementById('perimeter');
+        const circleAreaSpan = document.getElementById('circleArea');
+
+        function calculateRectangleDimensions(R) {
+            // Para un rectángulo inscrito en un círculo de radio R
+            // que maximiza el área (es un cuadrado):
+            // Si el cuadrado tiene lado 'a', entonces la diagonal = 2R
+            // diagonal = a√2, entonces: a√2 = 2R
+            // a = 2R/√2 = R√2
+            
+            const side = R * Math.sqrt(2);
+            return {
+                width: side,
+                height: side
+            };
+        }
+
+        function drawCircleAndRectangle(R) {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            // Escala para que el círculo se vea bien en el canvas
+            const scale = Math.min(canvas.width, canvas.height) / 2 - 20;
+            const scaleFactor = scale / R;
+
+            // Limpiar canvas
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar círculo
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, scale, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Calcular dimensiones del rectángulo
+            const { width, height } = calculateRectangleDimensions(R);
+
+            // Dibujar rectángulo inscrito (cuadrado rotado 45 grados)
+            const halfWidth = (width / 2) * scaleFactor;
+            const halfHeight = (height / 2) * scaleFactor;
+
+            // Vértices del rectángulo en las coordenadas del canvas
+            const vertices = [
+                { x: centerX + halfWidth, y: centerY },           // Derecha
+                { x: centerX, y: centerY + halfHeight },          // Abajo
+                { x: centerX - halfWidth, y: centerY },           // Izquierda
+                { x: centerX, y: centerY - halfHeight }           // Arriba
+            ];
+
+            // Dibujar rectángulo
+            ctx.fillStyle = 'rgba(118, 75, 162, 0.1)';
+            ctx.beginPath();
+            ctx.moveTo(vertices[0].x, vertices[0].y);
+            ctx.lineTo(vertices[1].x, vertices[1].y);
+            ctx.lineTo(vertices[2].x, vertices[2].y);
+            ctx.lineTo(vertices[3].x, vertices[3].y);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#764ba2';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Dibujar puntos en los vértices
+            vertices.forEach(vertex => {
+                ctx.fillStyle = '#764ba2';
+                ctx.beginPath();
+                ctx.arc(vertex.x, vertex.y, 6, 0, 2 * Math.PI);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(vertex.x, vertex.y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+
+            // Dibujar líneas de radio a los vértices
+            ctx.strokeStyle = 'rgba(102, 126, 234, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            vertices.forEach(vertex => {
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(vertex.x, vertex.y);
+                ctx.stroke();
+            });
+            ctx.setLineDash([]);
+
+            // Dibujar centro
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 5, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Etiqueta del radio
+            ctx.fillStyle = '#667eea';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('R', centerX + scale + 10, centerY + 15);
+        }
+
+        function updateValues() {
+            const R = parseFloat(radiusInput.value);
+
+            if (R <= 0) {
+                radiusInput.value = 1;
+                updateValues();
+                return;
+            }
+
+            // Calcular dimensiones
+            const { width, height } = calculateRectangleDimensions(R);
+            const area = width * height;
+            const perimeter = 2 * (width + height);
+            const circleArea = Math.PI * R * R;
+
+            // Actualizar spans
+            widthSpan.textContent = width.toFixed(2);
+            heightSpan.textContent = height.toFixed(2);
+            areaSpan.textContent = area.toFixed(2);
+            perimeterSpan.textContent = perimeter.toFixed(2);
+            circleAreaSpan.textContent = circleArea.toFixed(2);
+
+            // Redibujar
+            drawCircleAndRectangle(R);
+        }
+
+        // Event listeners
+        radiusInput.addEventListener('input', updateValues);
+        radiusInput.addEventListener('change', updateValues);
+
+        // Inicializar
+        updateValues();
+    </script>
+</body>
+</html>
